@@ -1,0 +1,22 @@
+name: AZ400 - CI Lab
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: Build Application
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build
+        run: |
+          echo "Iniciando compilacion..."
+          echo "Aplicacion compilada correctamente"
