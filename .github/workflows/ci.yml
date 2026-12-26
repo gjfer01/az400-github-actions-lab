@@ -19,7 +19,8 @@ jobs:
       - name: Build
         run: |
           echo "Iniciando compilacion..."
-          echo "Aplicacion compilada correctamente"
+          echo "Simulando un error de compilacion"
+          exit 1
   test:
     name: Run Unit Tests
     runs-on: ubuntu-latest
