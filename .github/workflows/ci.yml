@@ -68,3 +68,27 @@ jobs:
           echo "Despliegue DEV finalizado correctamente"
 
           exit 0
+  deploy-prod:
+    name: Deploy to PROD
+    runs-on: ubuntu-latest
+    needs: deploy
+    environment: PROD
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: app-build
+          path: ./production
+
+      - name: Deploy to Production
+        run: |
+          echo "Iniciando despliegue en PROD..."
+
+          test -f ./production/app.txt
+
+          echo "Artefacto validado"
+          cat ./production/app.txt
+
+          echo "Despliegue PROD finalizado correctamente"
+          exit 0
