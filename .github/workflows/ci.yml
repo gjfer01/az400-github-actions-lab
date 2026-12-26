@@ -43,6 +43,28 @@ jobs:
       - name: Verify artifact
         run: |
           echo "Verificando artefacto..."
+  deploy:
+    name: Deploy Application
+    runs-on: ubuntu-latest
+    needs: test
+
+    steps:
+      - name: Download artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: app-build
+          path: ./deployment
+
+      - name: Deploy to DEV
+        run: |
+          echo "Iniciando despliegue en DEV..."
+
+          test -f ./deployment/app.txt
+
+          echo "Desplegando aplicacion..."
+          cat ./deployment/app.txt
+
+          echo "Despliegue DEV finalizado correctamente"
 
           test -f ./downloaded-app/app.txt
 
