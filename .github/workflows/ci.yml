@@ -34,10 +34,18 @@ jobs:
     needs: build
 
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
+      - name: Download build artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: app-build
+          path: ./downloaded-app
 
-      - name: Execute tests
+      - name: Verify artifact
         run: |
-          echo "Iniciando pruebas unitarias..."
-          echo "Todas las pruebas finalizaron correctamente"
+          echo "Verificando artefacto..."
+
+          test -f ./downloaded-app/app.txt
+
+          grep -q "Aplicacion compilada correctamente" ./downloaded-app/app.txt
+
+          echo "Artefacto validado correctamente"
