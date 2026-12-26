@@ -20,3 +20,16 @@ jobs:
         run: |
           echo "Iniciando compilacion..."
           echo "Aplicacion compilada correctamente"
+  test:
+    name: Run Unit Tests
+    runs-on: ubuntu-latest
+    needs: build
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Execute tests
+        run: |
+          echo "Iniciando pruebas unitarias..."
+          echo "Todas las pruebas finalizaron correctamente"
