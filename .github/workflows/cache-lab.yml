@@ -1,0 +1,43 @@
+name: AZ400 - Cache Lab
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/cache-lab.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  cache-demo:
+    name: Cache Demonstration
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Restore cache
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/az400-lab
+          key: az400-demo-cache-v1
+
+      - name: Check cache status
+        run: |
+          echo "Cache hit: ${{ steps.cache.outputs.cache-hit }}"
+
+      - name: Generate cache data
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p ~/.cache/az400-lab
+          echo "Datos generados para el laboratorio AZ400" > ~/.cache/az400-lab/data.txt
+
+      - name: Read cached data
+        run: |
+          cat ~/.cache/az400-lab/data.txt
