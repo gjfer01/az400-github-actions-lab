@@ -60,4 +60,10 @@ jobs:
         shell: bash
         run: |
           echo "Building application..."
+
+          if [[ "${{ matrix.environment || 'standard' }}" == "experimental" ]]; then
+            echo "Simulating experimental build failure"
+            exit 1
+          fi
+
           echo "Build completed successfully"
