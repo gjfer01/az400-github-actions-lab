@@ -1,0 +1,2 @@
+library-a=1.0
+library-b=2.0
