@@ -13,11 +13,16 @@ permissions:
   contents: read
 
 jobs:
-  call-reusable-build:
-    name: Call Reusable Build
-
+  build-dev:
+    name: Build DEV
     uses: ./.github/workflows/reusable-build.yml
-
     with:
       application: az400-demo-app
       environment: DEV
+
+  build-qa:
+    name: Build QA
+    uses: ./.github/workflows/reusable-build.yml
+    with:
+      application: az400-demo-app
+      environment: QA
