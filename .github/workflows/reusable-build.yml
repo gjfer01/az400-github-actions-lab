@@ -25,10 +25,11 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Display parameters
-        run: |
-          echo "Application: ${{ inputs.application }}"
-          echo "Environment: ${{ inputs.environment }}"
+      - name: Display build information
+        uses: ./.github/actions/build-info
+        with:
+          application: ${{ inputs.application }}
+          environment: ${{ inputs.environment }}
 
       - name: Simulate build
         run: |
