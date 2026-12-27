@@ -16,6 +16,7 @@ jobs:
   matrix-build:
     name: Build - ${{ matrix.os }} - Node ${{ matrix.node }} - ${{ matrix.environment || 'standard' }}
     runs-on: ${{ matrix.os }}
+    continue-on-error: ${{ matrix.environment == 'experimental' }}
 
     strategy:
       fail-fast: false
