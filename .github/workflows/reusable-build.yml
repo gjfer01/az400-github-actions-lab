@@ -34,7 +34,7 @@ jobs:
         with:
           application: ${{ inputs.application }}
           environment: ${{ inputs.environment }}
-
+          api-token: ${{ secrets.API_TOKEN }}
       - name: Simulate build
         run: |
           echo "Building application..."
