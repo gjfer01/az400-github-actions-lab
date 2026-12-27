@@ -1,0 +1,30 @@
+name: AZ400 Build Info
+description: Composite action to display build information
+
+inputs:
+  application:
+    description: Application name
+    required: true
+
+  environment:
+    description: Target environment
+    required: true
+
+runs:
+  using: composite
+
+  steps:
+    - name: Display application
+      shell: bash
+      run: |
+        echo "Application: ${{ inputs.application }}"
+
+    - name: Display environment
+      shell: bash
+      run: |
+        echo "Environment: ${{ inputs.environment }}"
+
+    - name: Display runner
+      shell: bash
+      run: |
+        echo "Runner OS: $RUNNER_OS"
