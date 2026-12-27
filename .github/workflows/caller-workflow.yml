@@ -19,10 +19,13 @@ jobs:
     with:
       application: az400-demo-app
       environment: DEV
-
+    secrets:
+      API_TOKEN: ${{ secrets.AZ400_LAB_TOKEN }}
   build-qa:
     name: Build QA
     uses: ./.github/workflows/reusable-build.yml
     with:
       application: az400-demo-app
       environment: QA
+    secrets:
+      API_TOKEN: ${{ secrets.AZ400_LAB_TOKEN }}
