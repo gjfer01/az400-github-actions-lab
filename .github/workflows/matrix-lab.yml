@@ -33,6 +33,11 @@ jobs:
         exclude:
           - os: windows-latest
             node: '20'
+        include:
+          - os: ubuntu-latest
+            node: '24'
+            environment: experimental
+
 
     steps:
       - name: Checkout repository
@@ -49,6 +54,7 @@ jobs:
           echo "Operating System: ${{ matrix.os }}"
           echo "Node.js version:"
           node --version
+          echo "Environment: ${{ matrix.environment || 'standard' }}"
 
       - name: Simulate build
         shell: bash
