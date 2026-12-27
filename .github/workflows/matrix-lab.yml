@@ -14,7 +14,7 @@ permissions:
 
 jobs:
   matrix-build:
-    name: Build - ${{ matrix.os }} - Node ${{ matrix.node }}
+    name: Build - ${{ matrix.os }} - Node ${{ matrix.node }} - ${{ matrix.environment || 'standard' }}
     runs-on: ${{ matrix.os }}
 
     strategy:
