@@ -1,0 +1,23 @@
+name: AZ400 - Caller Workflow
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - '.github/workflows/caller-workflow.yml'
+
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  call-reusable-build:
+    name: Call Reusable Build
+
+    uses: ./.github/workflows/reusable-build.yml
+
+    with:
+      application: az400-demo-app
+      environment: DEV
