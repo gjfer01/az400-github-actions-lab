@@ -12,6 +12,10 @@ on:
         description: 'Application name'
         required: true
         type: string
+    secrets:
+      API_TOKEN:
+        description: 'Token used by the build'
+        required: true
 
 permissions:
   contents: read
