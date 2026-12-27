@@ -26,7 +26,7 @@ jobs:
         uses: actions/cache@v4
         with:
           path: ~/.cache/az400-lab
-          key: az400-demo-cache-v1
+          key: az400-demo-cache-v2
 
       - name: Check cache status
         run: |
