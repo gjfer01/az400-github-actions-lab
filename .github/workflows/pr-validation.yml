@@ -1,0 +1,34 @@
+name: AZ400 - PR Validation
+
+on:
+  pull_request:
+    branches:
+      - main
+    types:
+      - opened
+      - synchronize
+      - reopened
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate Pull Request
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate dependency file
+        shell: bash
+        run: |
+          echo "Validando dependencies.txt..."
+
+          test -f dependencies.txt
+
+          grep -q "^library-a=" dependencies.txt
+          grep -q "^library-b=" dependencies.txt
+
+          echo "Validacion completada correctamente"
